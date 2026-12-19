@@ -32,6 +32,7 @@ flowchart LR
 - [Updating](#updating)
 - [Removing it](#removing-it)
 - [How it was tested](#how-it-was-tested)
+- [Credits, and the rest of the set-up](#credits-and-the-rest-of-the-set-up)
 - [Learn more](#learn-more)
 
 ## Install
@@ -124,6 +125,31 @@ This takes out the skill, the hooks and the block, and moves them to a labelled 
 `bash tests/smoke.sh` installs the kit into a throwaway home folder and checks 35 things: a clean install, a second install that must change nothing, a planted fault the checker must catch, both hooks, a brain in a custom folder, and an uninstall that must leave your own settings and notes intact. It runs on macOS and Linux on every change (the badge at the top).
 
 What it cannot test is Claude's own behaviour in a live session. That has been run for months on one computer and is new everywhere else, so if something is off, [open an issue](https://github.com/demonty3/second-brain-starter/issues).
+
+## Credits, and the rest of the set-up
+
+This kit is the memory part of a larger set-up. Some of what makes that set-up useful is other people's work, and none of it is claimed here.
+
+**What the kit is built on**
+
+| Whose work | What it gave this kit |
+|---|---|
+| [Claude Code](https://claude.com/claude-code), by Anthropic | Skills and hooks, the two features the kit is made of. |
+| [Obsidian skills](https://github.com/obsidianmd/obsidian-skills), by the Obsidian team (MIT) | The note conventions the brain follows: `[[links]]`, the properties block at the top of a note, and the `.base` table format. None of its files are in this kit. |
+| [Obsidian](https://obsidian.md) | The optional app for browsing the notes. |
+
+**What Harry runs beside it, which is not in this kit**
+
+| Whose work | How he uses it |
+|---|---|
+| [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), an idea by Andrej Karpathy | A second folder beside the brain for things he reads. He clips a source, Claude keeps the original and writes linked pages from it. The brain holds what work taught him; the wiki holds what reading did. |
+| [defuddle](https://github.com/kepano/defuddle), by kepano (MIT) | Turns a web page into clean text before it goes into the wiki. |
+| [graphify](https://github.com/Graphify-Labs/graphify), by Graphify Labs (Apache-2.0) | Draws a map of an unfamiliar codebase. He used it from July to September 2026. It earned its place once, on a large project he did not know, and added little on small ones, so he retired it in December. |
+| [pstack](https://github.com/cursor/plugins/tree/main/pstack), by Lauren Tan (MIT) | Two of its skills, for fixing bugs and for proving an app works, adapted and on trial since 19 December 2026. |
+
+To add any of these yourself, follow the link: each project has its own install instructions, and installing from the author gets you their current version. The reading wiki has no installer yet. It is a pattern Harry built by hand from Karpathy's note.
+
+**His own additions, also not in this kit:** a weekly job that tidies the brain unattended, a register that gives every new tool a seven-day trial, and a library of real failures with one check for each. They depend on how his computer is set up, so they are not packaged.
 
 ## Learn more
 
