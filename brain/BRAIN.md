@@ -13,7 +13,8 @@
 Check it is healthy: `python3 _tools/validate-brain.py`
 
 ## Decisions
-- [[recall-reads-the-whole-index]]: read this whole index at task start; search alone found 4 of 15 relevant notes in a blind test
+- [[read-a-small-index-and-search-again-mid-task]]: read this index whole while it is under about 20 KB, then search; search again whenever the task turns
+- [[recall-reads-the-whole-index]]: superseded; first recall test, scored on notes sessions opened rather than needed
 - [[the-brain-is-plain-files-not-a-graph-database]]: markdown, an index and search; no graph or vector product until a few thousand notes
 
 ## Learnings

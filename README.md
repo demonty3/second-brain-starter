@@ -70,7 +70,7 @@ This refreshes the skill, hooks and checker. It never touches your notes.
 
 - For the first week or two it will mostly quote Harry's starter notes. It becomes yours as your own notes build up.
 - Most sessions add nothing. That is correct: a padded brain is worse than a thin one.
-- Claude reads the whole index at the start of real work. It is small now; this costs a little of each session and is what makes recall reliable.
+- Claude reads the whole index at the start of real work while it is small, and searches the brain again whenever the task moves to a new topic. Once the index passes about 20 KB, it reads only the rules and searches instead.
 - If the end-of-session check gets in your way, open `~/.claude/hooks/brain-writeback.sh` and raise `MIN_FILES`.
 
 ## Remove it

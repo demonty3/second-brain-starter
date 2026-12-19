@@ -2,7 +2,8 @@
 type: decision
 projects: []
 date: 2026-12-18
-status: active
+status: superseded
+superseded-by: "[[read-a-small-index-and-search-again-mid-task]]"
 origin: starter-kit
 ---
 

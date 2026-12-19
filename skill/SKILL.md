@@ -12,10 +12,11 @@ The brain is for the agent to keep, not for the user to tidy. Do recall and writ
 
 ## Recall (at task start)
 
-1. Read `__BRAIN_DIR__/BRAIN.md` in full. Scanning the whole index finds notes a keyword search misses.
+1. Read `__BRAIN_DIR__/BRAIN.md` in full while it is under about 20 KB (`wc -c`). Once it is larger, read only its Rules section.
 2. Search 2 or 3 keyword variants: `grep -rli "<project name>\|<task keyword>" __BRAIN_DIR__`
 3. Read the hits. Each is a screenful. Prefer `status: active`. A superseded note's `superseded-by` points to its replacement. If a note describes something live in the outside world (a job, a setting, an arrangement) and is more than a few weeks old, re-check the thing itself: `active` means "not yet retired", not "still true".
 4. When a note shapes your answer, say so: "per [[note-name]], ...".
+5. Search again whenever the task turns to a new topic, tool, person or organisation. The notes that change the work usually become relevant partway through, not at the start.
 
 ## Write-back (at task end)
 
