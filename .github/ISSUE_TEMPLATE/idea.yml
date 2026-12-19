@@ -1,0 +1,10 @@
+name: Idea or question
+description: Something that would make the kit better, or something that was unclear
+labels: [question]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What is on your mind
+    validations:
+      required: true

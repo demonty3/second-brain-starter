@@ -1,14 +1,44 @@
 # Second brain starter kit
 
-A long-term memory for Claude Code. Claude checks it before it starts work and adds to it when it learns something worth keeping, so each session starts from what the last ones worked out. You never have to file anything.
+**A long-term memory for Claude Code, kept as plain notes on your own computer.**
 
-This is a copy of the system Harry has run since July 2026, with a small set of his lessons to start you off. Nothing personal of his is in here, and nothing of yours leaves your computer.
+[![test](https://github.com/demonty3/second-brain-starter/actions/workflows/test.yml/badge.svg)](https://github.com/demonty3/second-brain-starter/actions/workflows/test.yml)
+[![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+![platform: macOS, Linux, WSL](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20WSL-lightgrey.svg)
 
-## Install (about a minute)
+Claude Code starts every session knowing nothing about the last one. This kit gives it a memory: a folder of short notes that Claude checks before it starts work and adds to when it learns something worth keeping. You work as normal and never file anything.
 
-You need Claude Code on a Mac or Linux (on Windows, use WSL).
+It is a copy of the system Harry has run daily since July 2026, with 22 of his lessons to start you off. Nothing personal of his is in here, and nothing of yours leaves your computer.
 
-**Easiest:** open Claude Code anywhere and paste this:
+```mermaid
+flowchart LR
+    A([You ask Claude<br>for something]) --> B[A reminder fires:<br>check the brain]
+    B --> C[Claude reads the index<br>and opens notes that fit]
+    C --> D[Claude does the work]
+    D --> E{Anything worth<br>keeping?}
+    E -- "no (most sessions)" --> F([Nothing is saved])
+    E -- yes --> G[Claude writes one short note<br>and a line in the index]
+    G --> H[(The brain:<br>plain notes in ~/brain)]
+    H -. your next session starts here .-> C
+```
+
+## Contents
+
+- [Install](#install)
+- [What it puts on your computer](#what-it-puts-on-your-computer)
+- [Using it](#using-it)
+- [What to expect](#what-to-expect)
+- [Browse it in Obsidian (optional)](#browse-it-in-obsidian-optional)
+- [Updating](#updating)
+- [Removing it](#removing-it)
+- [How it was tested](#how-it-was-tested)
+- [Learn more](#learn-more)
+
+## Install
+
+It takes about a minute. You need [Claude Code](https://claude.com/claude-code) on a Mac or Linux, and `python3`. On Windows, use WSL.
+
+**Easiest:** open Claude Code in any folder and paste this:
 
 > Clone https://github.com/demonty3/second-brain-starter into my home folder, run `bash install.sh` inside it, and tell me what it did.
 
@@ -26,35 +56,50 @@ No git? Use the green **Code** button on this page, choose **Download ZIP**, unz
 
 Then quit Claude Code, open it again, and ask: **"What's in my second brain?"**
 
-Your brain lives in `~/brain`. To put it somewhere else: `bash install.sh ~/Documents/brain`.
+Your brain lives in `~/brain`. To put it somewhere else, name the folder: `bash install.sh ~/Documents/brain`.
 
-Everything here is readable before you run it: `install.sh` is the only thing that changes your computer, and it says what it did, step by step.
+Everything is readable before you run it. `install.sh` is the only thing that changes your computer, and it reports each step as it goes.
 
 ## What it puts on your computer
 
 | What | Where | What it does |
 |---|---|---|
-| The brain | `~/brain` | Your notes: `decisions/`, `learnings/`, `entities/` and the index `BRAIN.md` |
-| The skill | `~/.claude/skills/second-brain` | The manual Claude follows: note format, what is worth keeping |
-| Two hooks | `~/.claude/hooks` | A reminder when a session starts; one check when it ends |
+| The brain | `~/brain` | Your notes, in `decisions/`, `learnings/` and `entities/`, plus the index `BRAIN.md` |
+| The skill | `~/.claude/skills/second-brain` | The manual Claude follows: note format, what is worth keeping, how to tidy |
+| Two hooks | `~/.claude/hooks` | A reminder when a session starts, and one check when it ends |
 | A short block | `~/.claude/CLAUDE.md` | Tells every session the brain exists |
 
-Any file that already existed is backed up beside itself first (`.bak-<time>`). Running the installer twice is safe and never overwrites your notes.
+- Any file that already existed is backed up beside itself first (`.bak-<time>`).
+- Running the installer twice is safe. It never overwrites your notes.
+- The brain gets a local git history so nothing is ever lost. Nothing is uploaded.
 
 ## Using it
 
-Mostly you don't. Work as normal. Things you can say:
+Mostly you don't. Work as normal. When you want to steer it, say:
 
-- "Remember this." / "Add that to the brain."
-- "What did we decide about X?"
-- "Check the brain before you start."
-- "We've changed our mind about X." (Claude writes a new note and marks the old one superseded.)
+| You say | Claude does |
+|---|---|
+| "Remember this." | Writes one short note and adds it to the index |
+| "What did we decide about X?" | Finds the note and answers with the reason |
+| "Check the brain before you start." | Searches for notes that fit the task |
+| "We've changed our mind about X." | Writes a new note and marks the old one superseded, so the old reasoning stays readable |
+| "Tidy the brain." | Reads notes about live things (tools, settings, arrangements) against reality and retires the stale ones |
 
-## Browsing it yourself (optional)
+Before anything is kept it has to pass three questions: will it still matter in a month, is it missing from the project's own files, and would a future session act differently knowing it? Most sessions add nothing. That is the test working.
 
-You never need to open the notes. If you want to, they are plain markdown files with `[[links]]`, so any text editor works, and [Obsidian](https://obsidian.md) can open `~/brain` as a vault and show the links between notes.
+## What to expect
 
-## Getting updates
+- **It starts as Harry's and becomes yours.** For the first week or two it mostly quotes the starter notes. Your own build up as you work. Delete or supersede any starter note that does not hold for you.
+- **It costs a little of every session.** Claude reads the whole index while it is small, and searches again whenever the task turns to a new topic. Once the index passes about 20 KB it reads only the rules and searches instead.
+- **Notes can go stale.** A note about how something is set up is true on the day it was written. Say "tidy the brain" once a month or so.
+- **You do not need to read it.** Ask Claude what is in there when you are curious.
+- **If the end-of-session check gets in your way,** open `~/.claude/hooks/brain-writeback.sh` and raise `MIN_FILES`.
+
+## Browse it in Obsidian (optional)
+
+The notes are plain markdown with `[[links]]`, so any text editor works. [Obsidian](https://obsidian.md) can open `~/brain` as a vault and show the links between notes as a graph. The kit also leaves a file called `brain.base` there, which Obsidian shows as a sortable table of every note by type, status and date. See [docs/obsidian.md](docs/obsidian.md).
+
+## Updating
 
 ```bash
 git -C ~/second-brain-starter pull
@@ -64,28 +109,30 @@ git -C ~/second-brain-starter pull
 bash ~/second-brain-starter/install.sh
 ```
 
-This refreshes the skill, hooks and checker. It never touches your notes.
+This refreshes the skill, hooks and checker. It never touches your notes, so new starter notes in a later version are not added to a brain that already exists. What changed in each version is in the [changelog](CHANGELOG.md).
 
-## What to expect
-
-- For the first week or two it will mostly quote Harry's starter notes. It becomes yours as your own notes build up.
-- Most sessions add nothing. That is correct: a padded brain is worse than a thin one.
-- Claude reads the whole index at the start of real work while it is small, and searches the brain again whenever the task moves to a new topic. Once the index passes about 20 KB, it reads only the rules and searches instead.
-- If the end-of-session check gets in your way, open `~/.claude/hooks/brain-writeback.sh` and raise `MIN_FILES`.
-
-## Remove it
+## Removing it
 
 ```bash
 bash ~/second-brain-starter/uninstall.sh
 ```
 
-Takes out the skill, hooks and the block. Your notes stay where they are.
+This takes out the skill, the hooks and the block, and moves them to a labelled backup folder. Your notes stay where they are.
 
-## See how it works
+## How it was tested
 
-- [Visual explainer](https://claude.ai/artifact/788GEkepPn3g2pSdic8jLE): why it helps, how you use it, how it works
-- [Whiteboard of the loop](https://claude.ai/artifact/8aBB75n4YtrswNe7cMzAkT)
+`bash tests/smoke.sh` installs the kit into a throwaway home folder and checks 35 things: a clean install, a second install that must change nothing, a planted fault the checker must catch, both hooks, a brain in a custom folder, and an uninstall that must leave your own settings and notes intact. It runs on macOS and Linux on every change (the badge at the top).
+
+What it cannot test is Claude's own behaviour in a live session. That has been run for months on one computer and is new everywhere else, so if something is off, [open an issue](https://github.com/demonty3/second-brain-starter/issues).
+
+## Learn more
+
+- [How it works](docs/how-it-works.md): the loop, the note format, why it is plain files
+- [Questions and fixes](docs/faq.md)
+- [What the installer touches, and privacy](SECURITY.md)
+- [Visual explainer](https://claude.ai/artifact/788GEkepPn3g2pSdic8jLE) and [whiteboard of the loop](https://claude.ai/artifact/8aBB75n4YtrswNe7cMzAkT)
+- [Contributing](CONTRIBUTING.md)
 
 ## Licence
 
-MIT. Use it, change it, pass it on.
+[MIT](LICENSE). Use it, change it, pass it on.

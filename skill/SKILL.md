@@ -1,6 +1,6 @@
 ---
 name: second-brain
-description: Long-term memory shared across every Claude Code session, kept as plain notes in __BRAIN_DIR__. Use at the START of any substantive task (recall relevant notes first), at the END of any task that produced a durable decision, a transferable lesson, or a newly understood person, tool or organisation (write it back), and whenever the user says "remember this", "what did we decide", "check the brain" or "add to the brain".
+description: Long-term memory shared across every Claude Code session, kept as plain notes in __BRAIN_DIR__. Use at the START of any substantive task (recall relevant notes first), at the END of any task that produced a durable decision, a transferable lesson, or a newly understood person, tool or organisation (write it back), and whenever the user says "remember this", "what did we decide", "check the brain", "add to the brain" or "tidy the brain".
 ---
 
 # Second brain: recall and write-back
@@ -74,3 +74,14 @@ Real failures only. Add one when a write-back goes wrong in a way the steps abov
 
 - **A [[link]] to something that is not a note breaks the brain.** Project names and skill names look like notes but usually are not files. Write them as plain text. The validator catches this.
 - **Copying a broken note spreads the break.** New notes are usually modelled on an existing one, so keep existing notes well formed.
+
+## Gotchas
+
+Real failures only. Add one when a write-back goes wrong in a way the steps above missed.
+
+- **A `[[link]]` to something that is not a note fails the check.** Project names and skill names look like notes but usually are not files in the brain. Write them as plain text, and run the validator before you commit.
+- **A note about a live arrangement goes stale without anyone editing it.** When you retire or replace a tool, a setting or a routine, search the brain for its name in the same session and update the notes that still call it live.
+
+## Tidying ("tidy the brain")
+
+When the user asks to tidy, garden or check the brain, or when the validator says the index has passed its size line, follow `GARDEN.md` in this skill's folder. Do not garden unasked in the middle of other work.

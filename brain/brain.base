@@ -1,0 +1,54 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.name != "BRAIN"
+formulas:
+  age_days: (now() - file.mtime).days.round(0)
+properties:
+  note.type:
+    displayName: Type
+  note.projects:
+    displayName: Projects
+  note.status:
+    displayName: Status
+  note.date:
+    displayName: Created
+  formula.age_days:
+    displayName: Days since touched
+views:
+  - type: table
+    name: All notes
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - projects
+      - status
+      - date
+  - type: table
+    name: Active decisions
+    filters:
+      and:
+        - type == "decision"
+        - status == "active"
+    order:
+      - file.name
+      - projects
+      - date
+  - type: table
+    name: Learnings
+    filters: type == "learning"
+    order:
+      - file.name
+      - projects
+      - date
+  - type: table
+    name: Entities
+    filters: type == "entity"
+    order:
+      - file.name
+      - projects
+      - status
+      - formula.age_days

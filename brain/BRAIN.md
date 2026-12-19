@@ -10,7 +10,7 @@
 4. **Index every note.** One line in the matching section below: `- [[note-name]]: one sentence`.
 5. **Project-only detail stays in the project** (its own `CLAUDE.md`). The brain holds what other projects or future sessions need.
 
-Check it is healthy: `python3 _tools/validate-brain.py`
+Check it is healthy: `python3 _tools/validate-brain.py`. To have Claude check the notes against reality, say "tidy the brain".
 
 ## Decisions
 - [[read-a-small-index-and-search-again-mid-task]]: read this index whole while it is under about 20 KB, then search; search again whenever the task turns
@@ -31,6 +31,11 @@ Check it is healthy: `python3 _tools/validate-brain.py`
 - [[a-rule-changed-in-prose-leaves-its-checker-behind]]: change the checker in the same step as the rule
 - [[reviews-miss-visual-defects]]: look at the rendered result; code review does not catch what is wrong on screen
 - [[trending-repo-stars-run-hot]]: GitHub stars on trending AI tools are buzz; check forks, real last update and licence
+- [[a-correction-must-reach-every-copy]]: a fixed figure still lives in the slides, PDFs and sent copies; search every output
+- [[a-name-match-is-not-an-identification]]: confirm a match on a second detail; report an empty search as not found, never as absent
+- [[a-report-of-done-is-not-the-file]]: an agent or script saying it wrote files is a claim; look at the output before building on it
+- [[a-copy-named-claude-md-loads-as-instructions]]: a backup saved as CLAUDE.md in a working folder is read as live instructions; name it something else
+- [[give-a-new-tool-a-review-date]]: note every outside tool when installed and review it a week later; remove unused ones properly
 
 ## Entities
 - [[second-brain-starter-kit]]: what was installed, where it came from, and which notes are Harry's starter lessons

@@ -20,7 +20,8 @@ case "$BRAIN" in *"|"*|*"&"*|*"\\"*) say "Please choose a folder path without | 
 fill() { sed -e "s|__BRAIN_DIR__|$BRAIN|g" -e "s|__INSTALL_DATE__|$TODAY|g" "$1" > "$2"; }
 backup() { [ -e "$1" ] && cp -p "$1" "$1.bak-$STAMP" && say "   backed up $1 -> $(basename "$1").bak-$STAMP"; return 0; }
 
-say "Second brain starter kit"
+VERSION="$(cat "$KIT/VERSION" 2>/dev/null || echo "?")"
+say "Second brain starter kit, version $VERSION"
 say "  brain folder : $BRAIN"
 say "  Claude config: $CLAUDE"
 say
@@ -37,12 +38,16 @@ else
 fi
 mkdir -p "$BRAIN/_tools"
 cp "$KIT/tools/validate-brain.py" "$BRAIN/_tools/validate-brain.py"
+# Optional extras for people who open the brain in Obsidian. Only added if missing.
+[ -e "$BRAIN/brain.base" ] || { cp "$KIT/brain/brain.base" "$BRAIN/brain.base"; say "   added brain.base (a table view of the notes, for Obsidian)"; }
+[ -e "$BRAIN/.gitignore" ] || cp "$KIT/tools/brain.gitignore" "$BRAIN/.gitignore"
 
 # 2. The skill (the manual Claude reads).
 mkdir -p "$CLAUDE/skills/second-brain"
 backup "$CLAUDE/skills/second-brain/SKILL.md"
 fill "$KIT/skill/SKILL.md" "$CLAUDE/skills/second-brain/SKILL.md"
-say "2. Installed the second-brain skill."
+fill "$KIT/skill/GARDEN.md" "$CLAUDE/skills/second-brain/GARDEN.md"
+say "2. Installed the second-brain skill and its tidying guide."
 
 # 3. The two hooks.
 mkdir -p "$CLAUDE/hooks"

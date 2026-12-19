@@ -71,5 +71,9 @@ for line in index.splitlines():
 for f in fails:
     print("FAIL:", f)
 if not fails:
-    print(f"OK: brain valid ({len(notes)} notes)")
+    size_kb = len(index.encode("utf-8")) / 1024
+    print(f"OK: brain valid ({len(notes)} notes, index {size_kb:.1f} KB)")
+    if size_kb > 20:
+        print("NOTE: the index is past 20 KB. Recall now reads only its Rules section and searches."
+              " A good moment to tidy: say \"tidy the brain\".")
 sys.exit(1 if fails else 0)

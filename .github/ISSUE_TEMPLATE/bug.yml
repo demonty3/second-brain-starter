@@ -1,0 +1,24 @@
+name: Something went wrong
+description: The installer failed, or the brain is not behaving as the readme says
+labels: [bug]
+body:
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options: [macOS, Linux, Windows with WSL]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: What the installer or checker printed
+      description: Paste it here. Remove anything private first.
+      render: text
