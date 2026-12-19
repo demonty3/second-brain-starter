@@ -130,7 +130,7 @@ What it cannot test is Claude's own behaviour in a live session. That has been r
 - [How it works](docs/how-it-works.md): the loop, the note format, why it is plain files
 - [Questions and fixes](docs/faq.md)
 - [What the installer touches, and privacy](SECURITY.md)
-- [Visual explainer](https://claude.ai/artifact/788GEkepPn3g2pSdic8jLE) and [whiteboard of the loop](https://claude.ai/artifact/8aBB75n4YtrswNe7cMzAkT)
+- [Visual explainer, seven short pages](https://claude.ai/artifact/1EfkvgptqvdRBtVT8UeDXY) and [whiteboard of the loop](https://claude.ai/artifact/8aBB75n4YtrswNe7cMzAkT)
 - [Contributing](CONTRIBUTING.md)
 
 ## Licence
